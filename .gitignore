@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+installer_output/
+*.zip
+*.log
+*.db
+*.db-shm
+*.db-wal
+NexusPC.exe
+.DS_Store
+Thumbs.db
