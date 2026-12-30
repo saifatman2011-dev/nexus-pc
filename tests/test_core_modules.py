@@ -263,6 +263,7 @@ def test_notifications_deduplication(tmp_path: Path) -> None:
 def test_formatting_and_path_guards() -> None:
     assert format_bytes(1024) == "1.0 KB"
     assert format_duration(3661) == "01:01:01"
-    assert is_protected_system_path("/usr/bin/python3") is True
+    protected_sample = r"C:\Windows\System32\lsass.exe" if sys.platform == "win32" else "/usr/bin/python3"
+    assert is_protected_system_path(protected_sample) is True
     risk, _, _ = assess_startup_risk("EvilUpdate", r"C:\Users\me\AppData\Local\Temp\evil.exe")
     assert risk == "high"
